@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>场景采集 — 分层现场采集与尺寸标注 · CreatiVoiden</title>
+<meta name="description" content="场景采集是一款完全离线的 Android 现场采集工具：按地点 → 楼号 → 楼层 → 教室逐级归档，平面图上打点、实拍照片里标注尺寸，导出工程 ZIP 交给下游或桌面端继续编辑。">
+<meta name="theme-color" content="#05070d">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://voiden.cn/apps/scenecapture/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="场景采集 — 把现场，拍成一张可交付的图纸">
+<meta property="og:description" content="分层归档 · 平面图打点 · 实拍尺寸标注 · 完全离线 · 导出工程 ZIP。">
+<meta property="og:url" content="https://voiden.cn/apps/scenecapture/">
+<meta property="og:image" content="https://voiden.cn/apps/assets/img/og-android.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/android/icon.png" sizes="any">
+<link rel="stylesheet" href="../assets/apps.css">
+<script>document.documentElement.classList.replace('no-js','js');</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"场景采集","operatingSystem":"Android 8.0+","applicationCategory":"UtilitiesApplication","softwareVersion":"2.3.3","description":"分层现场采集与尺寸标注工具，完全离线，支持平面图打点与工程包导出。","author":{"@type":"Organization","name":"CreatiVoiden"},"url":"https://voiden.cn/apps/scenecapture/","downloadUrl":"https://github.com/CreatiVoiden/creativoiden.github.io/releases/download/apps-v1/SceneCapture-v2.3.3-debug.apk"}
+</script>
+</head>
+<body class="theme-android">
+<a class="skip-link" href="#main">跳到主要内容</a>
+
+<div class="aurora" aria-hidden="true"><div class="grid"></div></div>
+<div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
+
+<header class="site-header" id="siteHeader">
+  <nav class="nav" aria-label="主导航">
+    <a class="brand" href="../" aria-label="返回软件列表">
+      <img src="../assets/img/android/icon.png" alt="" width="36" height="36">
+      <span>
+        <strong>场景采集</strong>
+        <small>SceneCapture · CreatiVoiden</small>
+      </span>
+    </a>
+    <div class="nav-links">
+      <a href="#features">功能</a>
+      <a href="#screen">界面</a>
+      <a href="#flow">流程</a>
+      <a href="#specs">规格</a>
+      <a href="#log">更新</a>
+      <a class="nav-plain nav-keep" href="../sceneworkbench/">桌面工作台</a>
+      <a class="nav-plain nav-keep" href="../../">主站</a>
+      <a class="nav-cta" href="#download">
+        下载
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+      </a>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <p class="eyebrow"><b>v2.3.3</b> Android 8.0+ · Material Design 3 · 完全离线</p>
+        <h1 class="display">把现场，<br><span class="grad">拍成一张可交付的图纸</span></h1>
+        <p class="lede">
+          面向校园、园区与工地的分层采集工具：按「地点 → 楼号 → 楼层 → 教室」逐级归档，
+          在平面图上打点定位，在实拍照片里量尺寸、写标注。数据全程留在本机，
+          导出的工程包既可以继续在手机里整理，也能交给桌面端精修。
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#download">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+            下载 APK <small>17.9 MB</small>
+          </a>
+          <a class="btn btn-ghost" href="#features">
+            看看能做什么
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+          </a>
+        </div>
+        <p class="meta-row">
+          <span>无网络权限，数据不出手机</span>
+          <span>相机 / 振动 两项授权</span>
+          <span>Kotlin · CameraX · SQLite</span>
+        </p>
+      </div>
+
+      <div class="stage" data-reveal>
+        <div class="float-card fc-1"><strong>3 张照片 · 12 条标注</strong>层级与数据完整保存</div>
+        <div class="float-card fc-2"><strong>离线可用 <em>OFFLINE</em></strong>现场没有信号也能采集</div>
+        <div class="float-card fc-3"><strong>导出工程 ZIP</strong>手机 / 桌面端都能读</div>
+        <div class="phone">
+          <img src="../assets/img/android/home.jpg" alt="场景采集首页：按层级展示的节点树" width="800" height="1783">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 功能 -->
+  <section class="section" id="features">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="kicker">Features</p>
+        <h2>现场采集需要的，一次给全</h2>
+        <p>从进入楼栋到导出交付，中间不用切换任何工具。</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature" data-reveal>
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h6l2 3h10"/><path d="M3 7v12h18V10"/><path d="M7 14h3"/></svg></div>
+          <h3>逐级归档</h3>
+          <p>地点 → 楼号 → 楼层 → 教室四级树，面包屑随时回到任意父级。层级本身就是导出文件里的路径，汇报时一眼看清现场结构。</p>
+        </article>
+        <article class="feature" data-reveal>
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z"/><circle cx="12" cy="10" r="2.4"/></svg></div>
+          <h3>平面图打点</h3>
+          <p>导入平面图后，点位可以关联照片、记录朝向与备注；同一个点也能作为地图上的方位标记，从照片反查位置。</p>
+        </article>
+        <article class="feature" data-reveal>
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19 20 5"/><path d="M4 5v14h14"/><circle cx="4" cy="19" r="1.4"/><circle cx="20" cy="5" r="1.4"/></svg></div>
+          <h3>实拍尺寸标注</h3>
+          <p>线段、三次贝塞尔、自由曲线三种画法，长度按图片比例换算成真实尺寸，数值与单位固定显示在标注中点。</p>
+        </article>
+        <article class="feature" data-reveal>
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="3"/><circle cx="12" cy="12.5" r="3"/><path d="M8.5 6 10 4h4l1.5 2"/></svg></div>
+          <h3>相机辅助</h3>
+          <p>取景网格、水平仪振动提示、俯仰 / 横滚实时读数，支持横竖屏与前后摄像头切换，还有快门、ISO、白平衡等专业参数。</p>
+        </article>
+        <article class="feature" data-reveal>
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M12 3v9h9"/></svg></div>
+          <h3>完全离线</h3>
+          <p>不申请网络权限，照片、标注、地图全部写在本机数据库与文件夹里。巡检、地下室、临时场地都不会卡在“没有网”。</p>
+        </article>
+        <article class="feature" data-reveal>
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v10"/><path d="m8 9 4 4 4-4"/><path d="M4 15v3a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-3"/></svg></div>
+          <h3>一键交付</h3>
+          <p>工程包 / 场景包 / 地图包三种 ZIP，另附旁车 JSON、CSV 清单与已合成的标注图，下游拿到就能看、能导入、能继续改。</p>
+        </article>
+        <article class="feature" data-reveal>
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+          <h3>Material Design 3</h3>
+          <p>深浅色主题、紧凑排版；字体可在无衬线 / 衬线之间切换，界面缩放支持紧凑 / 标准 / 宽松，小屏也能一屏看更多。</p>
+        </article>
+        <article class="feature" data-reveal>
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M7 7v13"/><path d="M17 7v13"/><path d="M4 17h16"/></svg></div>
+          <h3>标注不打架</h3>
+          <p>多个标注靠近时标签自动错开，避免文字互相盖住；导出图像时数值带着单位一起出现，不用再对表。</p>
+        </article>
+        <article class="feature" data-reveal>
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V6a2 2 0 0 1 2-2h7l7 7v9a2 2 0 0 1-2 2Z"/><path d="M13 4v7h7"/><path d="M8 14h8M8 17h5"/></svg></div>
+          <h3>数据结构清晰</h3>
+          <p>每个节点、每张照片都有对应的 JSON 描述；坐标统一为相对于图片宽高的 0–1 归一化值，换分辨率也不会错位。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 界面 -->
+  <section class="section" id="screen">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="kicker">Screens</p>
+        <h2>四个界面，一条动线</h2>
+        <p>列表里找节点、相机里拍、照片上量；命名规则、单位、字体与缩放都在设置里定制。</p>
+      </div>
+      <div class="shots">
+        <figure class="shot is-phone" data-reveal>
+          <div class="frame"><img src="../assets/img/android/home.jpg" alt="首页：层级节点卡片列表" loading="lazy" width="800" height="1783"></div>
+          <figcaption><strong>层级首页</strong><span>节点卡 + 子级统计 + 快捷入口</span></figcaption>
+        </figure>
+        <figure class="shot is-phone" data-reveal>
+          <div class="frame"><img src="../assets/img/android/annotate.jpg" alt="标注页：照片上的长度标注" loading="lazy" width="800" height="1780"></div>
+          <figcaption><strong>标注画布</strong><span>线段 / 贝塞尔 / 自由曲线</span></figcaption>
+        </figure>
+        <figure class="shot is-phone" data-reveal>
+          <div class="frame"><img src="../assets/img/android/detail.jpg" alt="场景详情页：照片列表与操作按钮" loading="lazy" width="800" height="1780"></div>
+          <figcaption><strong>场景详情</strong><span>照片、地图、规则一页直达</span></figcaption>
+        </figure>
+        <figure class="shot is-phone" data-reveal>
+          <div class="frame"><img src="../assets/img/android/settings.jpg" alt="采集设置页：命名规则、单位与取景辅助" loading="lazy" width="800" height="1780"></div>
+          <figcaption><strong>采集设置</strong><span>命名规则、单位、取景辅助</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 流程 -->
+  <section class="section" id="flow">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="kicker">Workflow</p>
+        <h2>采集 → 标注 → 交付</h2>
+        <p>一个人、一台手机，一个下午就能把一栋楼的数据整理完。</p>
+      </div>
+      <div class="flow">
+        <div class="step" data-reveal>
+          <h3>01 现场采集</h3>
+          <p>先建好层级节点，再进相机拍摄。网格与水平仪帮你把每张照片拍正，俯仰读数写进照片属性，后续比对不会乱。</p>
+        </div>
+        <div class="step" data-reveal>
+          <h3>02 照片标注</h3>
+          <p>在照片上画出需要记录的长度：门窗宽度、层高、设备间距。数值自动落在标注中点，颜色与备注都可以单独设置。</p>
+        </div>
+        <div class="step" data-reveal>
+          <h3>03 导出交付</h3>
+          <p>导出工程 ZIP，手机端再导入继续整理；或者丢给桌面工作台，在更大的屏幕上调整地图与照片标注后重新导出。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 规格 -->
+  <section class="section" id="specs">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="kicker">Specifications</p>
+        <h2>技术规格</h2>
+      </div>
+      <dl class="specs" data-reveal>
+        <div><dt>当前版本</dt><dd>v2.3.3 <small>· 2026-11-29</small></dd></div>
+        <div><dt>安装包</dt><dd>17.9 MB <small>debug APK</small></dd></div>
+        <div><dt>系统要求</dt><dd>Android 8.0 及以上 <small>API 26+</small></dd></div>
+        <div><dt>应用包名</dt><dd>com.steve.scenecapture</dd></div>
+        <div><dt>技术栈</dt><dd>Kotlin · CameraX · SQLite · View</dd></div>
+        <div><dt>设计语言</dt><dd>Material Design 3 <small>深浅色</small></dd></div>
+        <div><dt>申请权限</dt><dd>相机、振动 <small>无网络权限</small></dd></div>
+        <div><dt>数据存储</dt><dd>本机数据库 + 文件夹，导出 ZIP</dd></div>
+        <div><dt>导出格式</dt><dd>工程包 / 场景包 / 地图包</dd></div>
+        <div><dt>字体</dt><dd>内置无衬线可变字重，可切系统衬线</dd></div>
+        <div><dt>界面缩放</dt><dd>紧凑 / 标准 / 宽松三档</dd></div>
+        <div><dt>配套工具</dt><dd>SceneWorkbench 桌面工作台</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 更新 -->
+  <section class="section" id="log">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="kicker">Changelog</p>
+        <h2>更新记录</h2>
+      </div>
+      <div class="log" data-reveal>
+        <div class="row"><span class="tag">v2.3.3</span><p><b>启动图标定稿。</b>图标尺寸回调到可见方块 70%，修正抠图噪点导致的整体右偏，四周留白均匀。</p></div>
+        <div class="row"><span class="tag">v2.3.2</span><p><b>新图标 + 节点图标居中。</b>换成蓝白波浪地球，修复列表卡片类型图标未水平居中的问题。</p></div>
+        <div class="row"><span class="tag">v2.3.1</span><p><b>真机反馈微调。</b>缩短卡片摘要避免省略号，系统按钮改为单行短标签；标注数值居中显示并自动避让、导出图带单位。</p></div>
+        <div class="row"><span class="tag">v2.3.0</span><p><b>紧凑排版 + 字体与缩放。</b>统一收紧字号与间距，新增衬线 / 无衬线字体切换、界面缩放三档；详情页信息改双行。</p></div>
+        <div class="row"><span class="tag">v2.2.0</span><p><b>层级与地图成型。</b>地点 / 楼号 / 楼层 / 教室四级节点、平面图点位与曲线、工程包导入导出。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 下载 -->
+  <section class="section" id="download">
+    <div class="container">
+      <div class="download-card" data-reveal>
+        <img class="big-icon" src="../assets/img/android/icon.png" alt="场景采集图标" width="68" height="68">
+        <div>
+          <h3>下载场景采集 v2.3.3</h3>
+          <p>适用于 Android 8.0 及以上。完全离线运行，不需要注册与登录。</p>
+          <div class="filemeta"><span>APK · 17.9 MB</span><span>v2.3.3</span><span>debug 构建</span></div>
+        </div>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://github.com/CreatiVoiden/creativoiden.github.io/releases/download/apps-v1/SceneCapture-v2.3.3-debug.apk" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+            下载 APK
+          </a>
+          <a class="btn btn-ghost" href="#log">更新记录</a>
+        </div>
+      </div>
+      <p class="download-note">
+        安装提示：首次安装需要在系统里允许“安装未知来源应用”。如果手机把字体或显示大小调得很大，可以进<b>设置 → 字体与界面缩放</b>切到“紧凑”，一屏能看到更多层级。
+        也可以把工程包交给 <a href="../sceneworkbench/">桌面工作台</a> 继续编辑。
+      </p>
+
+      <a class="cross" href="../sceneworkbench/">
+        <img src="../assets/img/windows/icon.png" alt="" width="42" height="42">
+        <span class="cross-txt">
+          <strong>配套 · 桌面工作台 SceneWorkbench</strong>
+          <span>导入工程 ZIP，在 Windows 上改地图点位、补照片标注，再导回手机。</span>
+        </span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span>© 2026 CreatiVoiden · 场景采集 v2.3.3</span>
+    <nav>
+      <a href="../">软件列表</a>
+      <a href="../sceneworkbench/">桌面工作台</a>
+      <a href="../../">返回主站</a>
+      <a href="https://github.com/CreatiVoiden" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var header = document.getElementById('siteHeader');
+  var bar = document.getElementById('scrollProgress');
+  function onScroll() {
+    var y = window.scrollY || document.documentElement.scrollTop;
+    header.classList.toggle('is-scrolled', y > 12);
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    if (bar) bar.style.width = (h > 0 ? Math.min(100, (y / h) * 100) : 0) + '%';
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  var reveal = document.querySelectorAll('[data-reveal]');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -12% 0px', threshold: 0.08 });
+    reveal.forEach(function (el) { io.observe(el); });
+  } else {
+    reveal.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  var links = [].slice.call(document.querySelectorAll('.nav-links a[href^="#"]'));
+  var sections = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+  if ('IntersectionObserver' in window && sections.length) {
+    var so = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var i = sections.indexOf(en.target);
+        links.forEach(function (a, j) { a.classList.toggle('is-active', i === j); });
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    sections.forEach(function (s) { if (s) so.observe(s); });
+  }
+})();
+</script>
+</body>
+</html>

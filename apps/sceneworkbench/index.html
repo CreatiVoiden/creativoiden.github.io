@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>桌面工作台 SceneWorkbench — 在 Windows 上精修现场数据 · CreatiVoiden</title>
+<meta name="description" content="SceneWorkbench 把手机端「场景采集」导出的工程 ZIP 拿到 Windows 上编辑：树状图浏览层级，地图拖点位、画曲线、换底图，照片补标注改数值，导出后手机端可直接导入。.NET 8 WPF，零第三方依赖。">
+<meta name="theme-color" content="#05070d">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://voiden.cn/apps/sceneworkbench/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="桌面工作台 — 把手机上采的现场，搬到桌面上改">
+<meta property="og:description" content="导入工程 ZIP · 树状图浏览 · 地图与照片编辑 · 导出兼容 Android。">
+<meta property="og:url" content="https://voiden.cn/apps/sceneworkbench/">
+<meta property="og:image" content="https://voiden.cn/apps/assets/img/og-windows.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/windows/icon.png" sizes="any">
+<link rel="stylesheet" href="../assets/apps.css">
+<script>document.documentElement.classList.replace('no-js','js');</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"SceneWorkbench 桌面工作台","operatingSystem":"Windows 10/11 x64","applicationCategory":"DesignApplication","softwareVersion":"1.0.0","description":"导入场景采集工程 ZIP，树状图浏览层级，编辑地图点位与照片尺寸标注，导出兼容手机端的工程包。","author":{"@type":"Organization","name":"CreatiVoiden"},"url":"https://voiden.cn/apps/sceneworkbench/","downloadUrl":"https://github.com/CreatiVoiden/creativoiden.github.io/releases/download/apps-v1/SceneWorkbench-v1.0.0.zip"}
+</script>
+</head>
+<body class="theme-windows">
+<a class="skip-link" href="#main">跳到主要内容</a>
+
+<div class="aurora" aria-hidden="true"><div class="grid"></div></div>
+<div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
+
+<header class="site-header" id="siteHeader">
+  <nav class="nav" aria-label="主导航">
+    <a class="brand" href="../" aria-label="返回软件列表">
+      <img src="../assets/img/windows/icon.png" alt="" width="36" height="36">
+      <span>
+        <strong>桌面工作台</strong>
+        <small>SceneWorkbench · CreatiVoiden</small>
+      </span>
+    </a>
+    <div class="nav-links">
+      <a href="#features">功能</a>
+      <a href="#screen">界面</a>
+      <a href="#flow">流程</a>
+      <a href="#keys">快捷键</a>
+      <a href="#specs">规格</a>
+      <a class="nav-plain nav-keep" href="../scenecapture/">场景采集</a>
+      <a class="nav-plain nav-keep" href="../../">主站</a>
+      <a class="nav-cta" href="#download">
+        下载
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+      </a>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <p class="eyebrow"><b>v1.0.0</b> Windows 10/11 · .NET 8 · 零第三方依赖</p>
+        <h1 class="display">手机采的现场，<br><span class="grad">搬到桌面上改</span></h1>
+        <p class="lede">
+          导入手机导出的工程 ZIP，左侧树状图一路展开到教室；在地图上拖点位、画曲线、换底图，
+          在照片上补标注、改数值与单位。导出的工程包手机端可直接导入，
+          也可以直接拿走合成好的标注图。
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#download">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+            下载 v1.0.0 <small>761 KB</small>
+          </a>
+          <a class="btn btn-ghost" href="#features">看看能做什么</a>
+        </div>
+        <p class="meta-row">
+          <span>三种 ZIP 自动识别</span>
+          <span>导出即渲染成品图</span>
+          <span>WPF · C# · 离线可用</span>
+        </p>
+      </div>
+
+      <div class="stage" data-reveal>
+        <div class="float-card fc-1"><strong>工程包 / 场景包 / 地图包</strong>按 schema 自动分流</div>
+        <div class="float-card fc-3"><strong>导出即渲染</strong>map_annotated.jpg · rendered/</div>
+        <div class="window">
+          <div class="window-bar"><i></i><i></i><i></i><span>SceneWorkbench — SampleProject.zip</span></div>
+          <img src="../assets/img/windows/map.jpg" alt="SceneWorkbench 地图编辑界面：园区平面图与点位、曲线" width="1440" height="900">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 功能 -->
+  <section class="section" id="features">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="kicker">Features</p>
+        <h2>手机端做完的，这里接着改</h2>
+        <p>读写同一套数据结构，导出的 ZIP 在手机端能原样打开。</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature" data-reveal>
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V5h6l2 2h8v12H4Z"/><path d="M4 11h16"/></svg></div>
+          <h3>三种包都能开</h3>
+          <p>工程包、场景包、地图包按 <code>manifest.json</code> 里的 schema 自动识别；不认识的 ZIP 条目原样保留，不会丢数据。</p>
+        </article>
+        <article class="feature" data-reveal>
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h6"/><path d="M4 12h10"/><path d="M4 18h7"/><rect x="14" y="15" width="6" height="6" rx="1.5"/></svg></div>
+          <h3>树状图浏览</h3>
+          <p>地点 → 楼号 → 楼层 → 教室逐级展开，每个节点带子级与照片数量；单击节点，右侧直接切到它的地图或照片。</p>
+        </article>
+        <article class="feature" data-reveal>
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18v12H3z"/><path d="M7 10h4v4H7z"/><path d="M15 18v-4l4-3"/></svg></div>
+          <h3>地图编辑</h3>
+          <p>滚轮缩放、中键平移；拖点位改位置，改朝向与标签；画曲线双击结束；支持替换底图，也能一键生成带标题的空白网格。</p>
+        </article>
+        <article class="feature" data-reveal>
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19 20 5"/><circle cx="4" cy="19" r="1.5"/><circle cx="20" cy="5" r="1.5"/><path d="M4 5v14h14"/></svg></div>
+          <h3>照片标注</h3>
+          <p>线段 / 贝塞尔 / 自由曲线三种工具；选中后可改标签、数值、单位、宽高、备注与颜色，支持撤销与删除。</p>
+        </article>
+        <article class="feature" data-reveal>
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v10"/><path d="m8 9 4 4 4-4"/><path d="M4 15v3a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-3"/></svg></div>
+          <h3>导出兼容手机</h3>
+          <p>导出仍是工程包格式，手机端「导入工程」即可继续用；同时写入 <code>map_annotated.jpg</code> 与 <code>rendered/*_marked.jpg</code>，直接用来汇报。</p>
+        </article>
+        <article class="feature" data-reveal>
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 3 8v8l9 5 9-5V8Z"/><path d="M12 12v9"/><path d="M3 8l9 4 9-4"/></svg></div>
+          <h3>点位与照片互相关联</h3>
+          <p>新增地图点位时会弹出照片列表，选一张作为这个位置的代表视图；之后在详情里也能顺着一路点回原图。</p>
+        </article>
+        <article class="feature" data-reveal>
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m8 10 3 3-3 3"/><path d="M15 16h3"/></svg></div>
+          <h3>命令行自检</h3>
+          <p><code>--selftest</code> 做导入→编辑→导出→再导入的回环校验，<code>--snap</code> 离屏渲染界面截图，方便回归与排查。</p>
+        </article>
+        <article class="feature" data-reveal>
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7 9 18l-5-5"/></svg></div>
+          <h3>干净小巧</h3>
+          <p>WPF + .NET 8，不引入任何 NuGet 依赖：发布产物只有 4 个文件、约 300 KB，启动即用。</p>
+        </article>
+        <article class="feature" data-reveal>
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg></div>
+          <h3>数据不出本机</h3>
+          <p>打开与导出都在本地完成，没有账号、没有云端；工程文件可以随便拷到别的电脑继续编辑。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 界面 -->
+  <section class="section" id="screen">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="kicker">Screens</p>
+        <h2>三个标签页，覆盖全部编辑</h2>
+        <p>地图看空间关系，照片看细节尺寸，节点页改属性；左边树始终在。</p>
+      </div>
+      <div class="shots">
+        <figure class="shot" data-reveal>
+          <div class="frame"><img src="../assets/img/windows/map.jpg" alt="地图编辑页：平面图、点位与曲线" loading="lazy" width="1440" height="900"></div>
+          <figcaption><strong>地图编辑</strong><span>点位拖动 · 曲线绘制 · 底图替换</span></figcaption>
+        </figure>
+        <figure class="shot" data-reveal>
+          <div class="frame"><img src="../assets/img/windows/photos.jpg" alt="照片标注页：线段、贝塞尔与数值标签" loading="lazy" width="1440" height="900"></div>
+          <figcaption><strong>照片标注</strong><span>数值 + 单位显示在中点</span></figcaption>
+        </figure>
+        <figure class="shot" data-reveal>
+          <div class="frame"><img src="../assets/img/windows/photos-sel.jpg" alt="选中标注后的属性面板" loading="lazy" width="1440" height="900"></div>
+          <figcaption><strong>选中修改</strong><span>标签 / 数值 / 单位 / 颜色 / 备注</span></figcaption>
+        </figure>
+        <figure class="shot" data-reveal>
+          <div class="frame"><img src="../assets/img/windows/node.jpg" alt="节点属性页：名称、类型、单位与统计" loading="lazy" width="1440" height="900"></div>
+          <figcaption><strong>节点属性</strong><span>类型、单位、命名规则与统计</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 流程 -->
+  <section class="section" id="flow">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="kicker">Workflow</p>
+        <h2>手机采集 → 桌面精修 → 回到手机</h2>
+      </div>
+      <div class="flow">
+        <div class="step" data-reveal>
+          <h3>01 手机导出</h3>
+          <p>在场景采集里把节点导出成工程 ZIP；想只传一栋楼，也可以导出场景包，或者只把平面图与点位导出成地图包。</p>
+        </div>
+        <div class="step" data-reveal>
+          <h3>02 桌面编辑</h3>
+          <p>打开 ZIP，树里点到具体教室：在地图上补点位、顺一遍动线曲线；在照片上把量错、漏标的尺寸改掉。</p>
+        </div>
+        <div class="step" data-reveal>
+          <h3>03 导出交付</h3>
+          <p>导出新的工程包发回手机继续用，或者直接把渲染好的标注照片、标注地图拿去写报告、做 PPT。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 快捷键 -->
+  <section class="section" id="keys">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="kicker">Shortcuts</p>
+        <h2>顺手就能记住的快捷键</h2>
+      </div>
+      <dl class="specs" data-reveal>
+        <div><dt>Ctrl + O</dt><dd>打开 ZIP</dd></div>
+        <div><dt>Ctrl + S</dt><dd>保存（覆盖源文件）</dd></div>
+        <div><dt>Ctrl + E</dt><dd>导出 ZIP</dd></div>
+        <div><dt>Esc</dt><dd>取消绘制 / 退出加点位</dd></div>
+        <div><dt>Delete</dt><dd>删除选中的标注 / 点位 / 曲线</dd></div>
+        <div><dt>滚轮</dt><dd>缩放画布</dd></div>
+        <div><dt>中键拖动</dt><dd>平移画布</dd></div>
+        <div><dt>双击</dt><dd>结束曲线绘制</dd></div>
+        <div><dt>Ctrl + Z</dt><dd>撤销照片标注</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 规格 -->
+  <section class="section" id="specs">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="kicker">Specifications</p>
+        <h2>技术规格</h2>
+      </div>
+      <dl class="specs" data-reveal>
+        <div><dt>当前版本</dt><dd>v1.0.0 <small>· 2026-11-29</small></dd></div>
+        <div><dt>分发包</dt><dd>761 KB <small>zip：程序 + 示例</small></dd></div>
+        <div><dt>程序本体</dt><dd>约 300 KB <small>4 个文件</small></dd></div>
+        <div><dt>系统要求</dt><dd>Windows 10 / 11 x64</dd></div>
+        <div><dt>运行时</dt><dd>.NET 8 Desktop Runtime <small>需安装</small></dd></div>
+        <div><dt>技术栈</dt><dd>C# · WPF · .NET 8</dd></div>
+        <div><dt>第三方依赖</dt><dd>无 <small>零 NuGet</small></dd></div>
+        <div><dt>输入</dt><dd>场景采集 ZIP（三种格式）</dd></div>
+        <div><dt>输出</dt><dd>工程包 + 渲染标注图</dd></div>
+        <div><dt>示例数据</dt><dd>4 节点 · 3 照片 · 9 标注</dd></div>
+        <div><dt>界面</dt><dd>暗色主题 · 自定义标题栏</dd></div>
+        <div><dt>配套应用</dt><dd>场景采集（Android）</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 更新 -->
+  <section class="section" id="log">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="kicker">Changelog</p>
+        <h2>更新记录</h2>
+      </div>
+      <div class="log" data-reveal>
+        <div class="row"><span class="tag">v1.0.0</span><p><b>首个版本。</b>支持三种 ZIP 导入、树状图浏览、地图点位与曲线编辑、照片尺寸标注、工程包导出与渲染产物；附示例数据与命令行自检。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 下载 -->
+  <section class="section" id="download">
+    <div class="container">
+      <div class="download-card" data-reveal>
+        <img class="big-icon" src="../assets/img/windows/icon.png" alt="SceneWorkbench 图标" width="68" height="68">
+        <div>
+          <h3>下载桌面工作台 v1.0.0</h3>
+          <p>解压后双击 <code>dist\SceneWorkbench.exe</code>。包内附 3 个示例 ZIP，打开就能试。</p>
+          <div class="filemeta"><span>ZIP · 761 KB</span><span>v1.0.0</span><span>Windows x64</span></div>
+        </div>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://github.com/CreatiVoiden/creativoiden.github.io/releases/download/apps-v1/SceneWorkbench-v1.0.0.zip" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+            下载 ZIP
+          </a>
+          <a class="btn btn-ghost" href="../scenecapture/">手机端应用</a>
+        </div>
+      </div>
+      <p class="download-note">
+        运行前需要 <b>.NET 8 桌面运行时</b>（Windows Desktop Runtime x64，约 55 MB，微软官网可下）。想拷到没装运行时的电脑上，可以在源码目录执行自包含发布：
+        <code style="font-family:var(--mono);font-size:12.5px;background:rgba(255,255,255,.06);padding:2px 6px;border-radius:6px">dotnet publish -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o dist-standalone</code>。
+      </p>
+
+      <a class="cross" href="../scenecapture/">
+        <img src="../assets/img/android/icon.png" alt="" width="42" height="42">
+        <span class="cross-txt">
+          <strong>配套 · 场景采集 SceneCapture</strong>
+          <span>Android 上完成分层采集与尺寸标注，导出工程包后到这里精修。</span>
+        </span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span>© 2026 CreatiVoiden · SceneWorkbench v1.0.0</span>
+    <nav>
+      <a href="../">软件列表</a>
+      <a href="../scenecapture/">场景采集</a>
+      <a href="../../">返回主站</a>
+      <a href="https://github.com/CreatiVoiden" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var header = document.getElementById('siteHeader');
+  var bar = document.getElementById('scrollProgress');
+  function onScroll() {
+    var y = window.scrollY || document.documentElement.scrollTop;
+    header.classList.toggle('is-scrolled', y > 12);
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    if (bar) bar.style.width = (h > 0 ? Math.min(100, (y / h) * 100) : 0) + '%';
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  var reveal = document.querySelectorAll('[data-reveal]');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -12% 0px', threshold: 0.08 });
+    reveal.forEach(function (el) { io.observe(el); });
+  } else {
+    reveal.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  var links = [].slice.call(document.querySelectorAll('.nav-links a[href^="#"]'));
+  var sections = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+  if ('IntersectionObserver' in window && sections.length) {
+    var so = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var i = sections.indexOf(en.target);
+        links.forEach(function (a, j) { a.classList.toggle('is-active', i === j); });
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    sections.forEach(function (s) { if (s) so.observe(s); });
+  }
+})();
+</script>
+</body>
+</html>
